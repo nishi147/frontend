@@ -75,29 +75,29 @@ export const BlogSection = () => {
   
 
   return (
-    <section className="py-24 px-4 bg-white overflow-hidden" id="blog">
+    <section className="py-14 sm:py-24 px-4 bg-white overflow-hidden" id="blog">
       {activeVideo && <VideoModal video={activeVideo} onClose={() => setActiveVideo(null)} />}
       <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row items-end justify-between mb-16 gap-4 text-left">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between mb-10 md:mb-16 gap-4 text-left">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary-100 rounded-full text-primary-600 font-bold mb-3">
               <BookOpen size={16} />
               <span className="text-sm">RUZANN Stories</span>
             </div>
-            <h2 className="text-4xl md:text-6xl font-black text-gray-800 leading-tight">
-              Explore Our <span className="text-primary-500 underline decoration-8 decoration-primary-100 underline-offset-8">Magical</span> Blog ✨
+            <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-gray-800 leading-tight">
+              Explore Our <span className="text-primary-500 underline decoration-4 sm:decoration-8 decoration-primary-100 underline-offset-4 sm:underline-offset-8">Magical</span> Blog ✨
             </h2>
           </div>
-          <p className="text-lg font-bold text-gray-400 md:max-w-xs">
+          <p className="text-base sm:text-lg font-bold text-gray-400 md:max-w-xs">
             Inspiring stories, learning tips, and latest news from the world of EdTech.
           </p>
         </div>
 
         {/* Blog Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 mb-10 sm:mb-24">
           {blogs.map((post) => (
             <Link key={post.id} href={`/blog/${post.slug || post.id}`} className="group">
-              <Card className="h-full border-2 border-gray-100 rounded-[2.5rem] overflow-hidden hover:border-primary-300 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-100 bg-white">
+              <Card className="h-full border-2 border-gray-100 rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden hover:border-primary-300 transition-all duration-500 hover:shadow-2xl hover:shadow-primary-100 bg-white flex flex-col">
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <img src={post.image || "/blog_post_coding_kids_1774005427109.png"} alt={post.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
                   <div className="absolute top-4 left-4 flex gap-2">
@@ -111,18 +111,20 @@ export const BlogSection = () => {
                     )}
                   </div>
                 </div>
-                <CardContent className="p-8">
-                  <div className="flex items-center gap-4 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4">
-                    <span className="flex items-center gap-1.5"><Clock size={12} /> {post.readTime}</span>
-                    <span className="w-1 h-1 bg-gray-300 rounded-full" />
-                    <span className="flex items-center gap-1.5"><User size={12} /> By {post.author}</span>
+                <CardContent className="p-5 sm:p-8 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 sm:mb-4">
+                      <span className="flex items-center gap-1.5"><Clock size={12} /> {post.readTime}</span>
+                      <span className="w-1 h-1 bg-gray-300 rounded-full" />
+                      <span className="flex items-center gap-1.5"><User size={12} /> By {post.author}</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-black text-gray-800 mb-3 sm:mb-4 group-hover:text-primary-500 transition-colors leading-tight">
+                      {post.title}
+                    </h3>
+                    <p className="text-gray-500 font-bold text-sm leading-relaxed mb-5 sm:mb-6 line-clamp-2">
+                      {post.excerpt}
+                    </p>
                   </div>
-                  <h3 className="text-2xl font-black text-gray-800 mb-4 group-hover:text-primary-500 transition-colors leading-tight">
-                    {post.title}
-                  </h3>
-                  <p className="text-gray-500 font-bold text-sm leading-relaxed mb-6 line-clamp-2">
-                    {post.excerpt}
-                  </p>
                   <div className="flex items-center text-primary-500 font-black text-xs uppercase tracking-widest group-hover:gap-3 gap-2 transition-all">
                     Read Story <ArrowRight size={14} />
                   </div>

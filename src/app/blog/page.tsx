@@ -95,7 +95,7 @@ export default function BlogPage() {
       <Header />
       
       {/* Hero Header */}
-      <section className="relative pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 overflow-hidden bg-gradient-to-br from-gray-900 via-primary-950 to-slate-900 text-white">
+      <section className="relative pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 overflow-hidden bg-gradient-to-br from-gray-900 via-primary-950 to-slate-900 text-white">
         <div className="absolute top-0 left-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-primary-500/20 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-0 right-1/4 w-72 sm:w-96 h-72 sm:h-96 bg-secondary-500/20 rounded-full blur-3xl animate-pulse delay-700" />
         
@@ -182,7 +182,7 @@ export default function BlogPage() {
       )}
 
       {/* Modern Responsive Sticky Toolbar */}
-      <section className="sticky top-[4rem] z-30 bg-white/95 backdrop-blur-md border-y border-slate-200 shadow-sm py-3 px-3 sm:px-4 transition-all">
+      <section className="sticky top-16 lg:top-20 z-30 bg-white/95 backdrop-blur-md border-y border-slate-200 shadow-sm py-3 px-3 sm:px-4 transition-all">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           
           {/* Category Tabs with Hidden Scrollbar */}
@@ -242,10 +242,10 @@ export default function BlogPage() {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10">
           
           {/* Articles Grid (8 cols) */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-8 min-w-0">
             {loading ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-                {[1, 2, 4].map((n) => (
+                {[1, 2, 3, 4].map((n) => (
                   <div key={n} className="bg-white rounded-3xl p-5 border border-slate-100 animate-pulse space-y-4">
                     <div className="w-full h-44 bg-slate-200 rounded-2xl" />
                     <div className="h-4 bg-slate-200 rounded w-1/3" />
